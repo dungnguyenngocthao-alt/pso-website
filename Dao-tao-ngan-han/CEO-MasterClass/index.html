@@ -560,15 +560,13 @@ main{position:relative;z-index:0;overflow-x:clip}
 .mc-knot{display:flex;flex-direction:column;gap:12px;padding:24px;text-align:left}
 /* animated icon sits half outside the card's top edge, no glow (user, 2026-12-22); art = assets/ceo/knot-0N.webp
    (user's GIF/MP4 set recoloured: black -> white, teal -> Lavender, transparent). ~12% padding is built into the art. */
-.mc-knot .mc-ic{position:relative;align-self:flex-start;margin:-68px 0 0 -10px;transition:transform .5s var(--e-out-quint)}
-.mc-knot .mc-ic img{display:block;max-width:none;width:88px;height:88px;will-change:transform}   /* own layer: each animation frame no longer repaints the blurred glass card */
+.mc-knot .mc-ic{position:relative;align-self:flex-start;margin:-68px 0 0 -10px;transition:transform .5s var(--e-out-quint);will-change:transform}   /* the icon (still + animation) is its own layer: animation frames never repaint the blurred glass card (2026-12-23) */
+.mc-knot .mc-ic img{display:block;max-width:none;width:88px;height:88px}
 @media (min-width:768px){ .mc-knot .mc-ic{margin:-80px 0 0 -12px} .mc-knot .mc-ic img{width:104px;height:104px} }
 .mc-knot:hover .mc-ic{transform:translateY(-4px)}
 .mc-knot .mc-ic .mc-ic-anim{position:absolute;left:0;top:0;opacity:0}   /* animated copy over the still frame, shown once decoded */
 .mc-knot .mc-ic .mc-ic-anim.on{opacity:1}
 .mc-knot .mc-ic.playing > img:not(.mc-ic-anim){visibility:hidden}   /* the animation is transparent: hide the still frame under it (no double icon) */
-.mc-knot .mc-ic::before{content:"";position:absolute;inset:-6px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(109,105,255,.7),rgba(109,105,255,0));opacity:0;transition:opacity .5s var(--e-out)}
-.mc-knot:hover .mc-ic::before{opacity:1}   /* glow on hover only (user, 2026-12-22) - a halo, not a filter on the animated image */
 .mc-knot-k{color:var(--mc-lavender)}   /* label-1 · Lavender (user, 2026-12-23: try the stronger violet) */
 .mc-knot h3{font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}   /* h6 */
 .mc-knot p{font-size:16px;line-height:24px;color:var(--light-88)}   /* b2 */
@@ -690,7 +688,8 @@ main .mc-acc-item:hover{box-shadow:none}
 .mc-vals-head .mc-lead{margin-top:0}
 /* "Đầu ra của khóa": wide banner - big gradient title left, glowing 12 right, violet fill; hover = the glass pointer spotlight (user, 2026-12-22) */
 main .mc-outcome{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr;gap:28px;align-items:center;margin-top:24px;padding:24px;border-radius:24px;   /* = .mc-val-grid gap */
-  background:radial-gradient(120% 140% at 0% 0%,rgba(172,170,255,.08) 10%,rgba(119,115,255,.55) 70%,rgba(156,153,255,.7) 100%);box-shadow:0 40px 100px -40px rgba(109,105,255,.95)}
+  background:radial-gradient(120% 140% at 0% 0%,rgba(172,170,255,.08) 10%,rgba(119,115,255,.55) 70%,rgba(156,153,255,.7) 100%);box-shadow:none}
+main .mc-outcome:hover{box-shadow:0 40px 100px -40px rgba(109,105,255,.95)}   /* glow under the box only on hover (user, 2026-12-23) */
 @media (min-width:768px){ main .mc-outcome{padding:48px} }
 @media (min-width:1024px){ main .mc-outcome{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0;padding:56px 64px} }
 .mc-outcome::after{content:"";position:absolute;right:8%;top:50%;z-index:-1;width:320px;height:320px;margin-top:-160px;border-radius:50%;background:radial-gradient(closest-side,rgba(109,105,255,.75),rgba(109,105,255,0));transform:scale(1.8);pointer-events:none}   /* gradient, no blur filter */
