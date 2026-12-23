@@ -114,18 +114,22 @@
 
   /* ---------- Glass spotlight follows the pointer ---------- */
   if (fine && !reduce) {
-    var spotEv = null, spotRaf = 0;   // one style write per frame, not per pointer event (2026-12-23)
+    // the light eases toward the pointer (lerp per frame) instead of jumping to it: smoother, and one style write per frame (2026-12-23)
+    var spot = null, tx = 0, ty = 0, cx = 0, cy = 0, spotRaf = 0;
+    function spotTick() {
+      spotRaf = 0; if (!spot) return;
+      cx += (tx - cx) * .16; cy += (ty - cy) * .16;
+      spot.style.setProperty('--mx', cx.toFixed(1) + 'px');
+      spot.style.setProperty('--my', cy.toFixed(1) + 'px');
+      if (Math.abs(tx - cx) > .5 || Math.abs(ty - cy) > .5) spotRaf = requestAnimationFrame(spotTick);
+    }
     document.addEventListener('pointermove', function (e) {
-      spotEv = e;
-      if (spotRaf) return;
-      spotRaf = requestAnimationFrame(function () {
-        spotRaf = 0;
-        var g = spotEv.target.closest && spotEv.target.closest('.glass');
-        if (!g) return;
-        var r = g.getBoundingClientRect();
-        g.style.setProperty('--mx', Math.round(spotEv.clientX - r.left) + 'px');
-        g.style.setProperty('--my', Math.round(spotEv.clientY - r.top) + 'px');
-      });
+      var g = e.target.closest && e.target.closest('.glass');
+      if (!g) return;
+      var r = g.getBoundingClientRect();
+      tx = e.clientX - r.left; ty = e.clientY - r.top;
+      if (g !== spot) { spot = g; cx = tx; cy = ty; }   // entering a new card: start under the pointer
+      if (!spotRaf) spotRaf = requestAnimationFrame(spotTick);
     }, { passive: true });
   }
 
