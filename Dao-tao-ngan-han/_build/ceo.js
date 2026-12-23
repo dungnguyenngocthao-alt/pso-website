@@ -20,15 +20,15 @@
     if (ticking) return; ticking = true;
     requestAnimationFrame(function () {
       ticking = false;
-      var y = scrollY;
+      var y = scrollY, hh = hero.offsetHeight;   // read layout once, before any style write (no forced re-layout per frame)
       floats();
-      if (!reduce && y < hero.offsetHeight) {   // hero parallax: media drifts slower, headline lifts + fades
+      if (!reduce && y < hh) {   // hero parallax: media drifts slower, headline lifts + fades
         var sh = Math.round(y * .35);
         media.style.translate = '0 ' + sh + 'px';
         // cut the part pushed below the hero (+2px): otherwise its clipped edge leaks a bright row at the seam (user, 2026-12-22)
         media.style.clipPath = 'inset(0 0 ' + (sh + 2) + 'px 0)';
         htxt.style.translate = '0 ' + Math.round(y * -.12) + 'px';
-        htxt.style.opacity = Math.max(0, 1 - y / (hero.offsetHeight * .7)).toFixed(3);
+        htxt.style.opacity = Math.max(0, 1 - y / (hh * .7)).toFixed(3);
       }
     });
   }
@@ -39,10 +39,10 @@
   var stack = $('.mc-stack');
   function floats() {
     if (!stack || innerWidth < 1280) return;
-    var top = stack.getBoundingClientRect().top, vh = innerHeight;   // shift as the section reaches mid-screen (user, 2026-12-02)
+    var sr = stack.getBoundingClientRect(), top = sr.top, bot = sr.bottom, vh = innerHeight;   // shift as the section reaches mid-screen (user, 2026-12-02)
     // shifted only while the stack straddles the middle of the screen: photos swap ends as it arrives,
     // and swap back once it has scrolled past (user, 2026-12-02). 8% hysteresis on both edges.
-    var bot = stack.getBoundingClientRect().bottom, on = stack.classList.contains('shifted');
+    var on = stack.classList.contains('shifted');
     if (!on && top <= vh * .5 && bot >= vh * .5) stack.classList.add('shifted');
     else if (on && (top > vh * .58 || bot < vh * .42)) stack.classList.remove('shifted');
   }
@@ -114,12 +114,18 @@
 
   /* ---------- Glass spotlight follows the pointer ---------- */
   if (fine && !reduce) {
+    var spotEv = null, spotRaf = 0;   // one style write per frame, not per pointer event (2026-12-23)
     document.addEventListener('pointermove', function (e) {
-      var g = e.target.closest && e.target.closest('.glass');
-      if (!g) return;
-      var r = g.getBoundingClientRect();
-      g.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      g.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      spotEv = e;
+      if (spotRaf) return;
+      spotRaf = requestAnimationFrame(function () {
+        spotRaf = 0;
+        var g = spotEv.target.closest && spotEv.target.closest('.glass');
+        if (!g) return;
+        var r = g.getBoundingClientRect();
+        g.style.setProperty('--mx', Math.round(spotEv.clientX - r.left) + 'px');
+        g.style.setProperty('--my', Math.round(spotEv.clientY - r.top) + 'px');
+      });
     }, { passive: true });
   }
 
@@ -138,14 +144,18 @@
      (touch screens: while the card sits in view). The animation file is fetched once the card is near. ---------- */
   $$('.mc-knot').forEach(function (card) {
     var img = card.querySelector('img[data-anim]'); if (!img) return;
-    var still = img.getAttribute('src'), anim = img.getAttribute('data-anim');
-    var on = false, pre = function () { if (!img._pre) { img._pre = new Image(); img._pre.src = anim; } return img._pre; };
-    var swap = function () { if (on) img.src = anim + '#' + Date.now(); };   // new URL each time = restart from frame 1
-    var play = function () {   // swap only once the file is in: no blank flash on the first hover
-      if (reduce) return; on = true; var p = pre();
-      if (p.complete && p.naturalWidth) swap(); else p.addEventListener('load', swap, { once: true });
+    var anim = img.getAttribute('data-anim'), on = false, seq = 0;
+    // the animation runs in a second <img> stacked on the still one and is shown only once decoded:
+    // swapping the visible image's src made it blank for a frame on every hover (2026-12-23)
+    var mov = document.createElement('img'); mov.alt = ''; mov.className = 'mc-ic-anim'; mov.decoding = 'async';
+    img.parentNode.appendChild(mov);
+    var pre = function () { if (!img._pre) { img._pre = new Image(); img._pre.src = anim; } return img._pre; };
+    var play = function () {
+      if (reduce || on) return; on = true; var my = ++seq;
+      mov.src = anim + '#' + my + '-' + Date.now();   // new URL = restart from frame 1 (frame 1 = the still drawing)
+      (mov.decode ? mov.decode() : Promise.resolve()).then(function () { if (on && my === seq) mov.classList.add('on'); }, function () {});
     };
-    var stop = function () { on = false; img.src = still; };
+    var stop = function () { on = false; seq++; mov.classList.remove('on'); mov.removeAttribute('src'); };
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (e.isIntersecting) pre();

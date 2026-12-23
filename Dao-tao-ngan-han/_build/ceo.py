@@ -105,7 +105,7 @@ HERO_INFO = [('calendar', 'Khai giảng', 'Tháng 3/2027'),
 # pain point stats: (number html, text) - number html may carry a data-count span
 STATS = [('<span data-count="157">157</span>.000', 'doanh nghiệp rút khỏi thị trường trong 8 tháng đầu năm 2026'),
          ('<span data-count="60">60</span>,2%', 'cho rằng khách hàng ngày càng khó tìm'),
-         ('6 - 8%', 'số ít doanh nghiệp linh hoạt trước những thay đổi về chính sách')]
+         ('<span data-count="6">6</span> - <span data-count="8">8</span>%', 'số ít doanh nghiệp linh hoạt trước những thay đổi về chính sách')]
 KNOTS = [('target', 'Thị trường', 'Thị trường cũ chạm trần, khách khó tìm hơn', 'Đã đến lúc khai phá kênh mới và tối ưu chi phí để doanh thu bứt phá bền vững.'),
          ('gauge', 'Lợi nhuận', 'Chi phí tăng, giá bán khó bảo toàn', 'Cần cải tiến vận hành để giữ vững biên lợi nhuận và tạo ra giá trị vượt trội cho khách hàng.'),
          ('finance', 'Dòng tiền', 'Thách thức đến từ nguồn vốn', 'Hệ thống tài chính rõ ràng sẽ giúp bạn tự tin mở rộng quy mô và thuyết phục nhà đầu tư.'),
@@ -179,7 +179,11 @@ def header():
     return SHELL_TOP.strip()
 
 def hero():
-    info = ''.join(f'<li>{ic(k, "mc-ic")}<div><span class="mc-hero-k">{esc(a)}</span><b>{esc(b).replace(chr(10), "<br>")}</b></div></li>' for k, a, b in HERO_INFO)
+    def val(k, b):   # duration + format read as bullet points (user, 2026-12-23); the address keeps its line breaks
+        if k in ('clock', 'monitor'):
+            return '<ul class="mc-dots mc-hero-dots">' + ''.join(f'<li>{esc(x)}</li>' for x in b.split(chr(10))) + '</ul>'
+        return f'<b>{esc(b).replace(chr(10), "<br>")}</b>'
+    info = ''.join(f'<li>{ic(k, "mc-ic")}<div><span class="mc-hero-k">{esc(a)}</span>{val(k, b)}</div></li>' for k, a, b in HERO_INFO)
     return f'''<section class="mc-hero" id="top" style="--hm-h:420px;--hm-pos:50% 12%" aria-labelledby="hero-title">
   <!-- Looping course video (desktop) over the poster frame; scrims fade into Midnight.
        Chosen 2026-12-22 (marcom pick, Option B): "Financial Analysis" clip (user file, 4K -> 1280x720 H.264 1.2 Mbps, no audio). Phone framing via --hm-h / --hm-pos on the section. -->
@@ -305,7 +309,7 @@ def values():
     <div class="mc-outcome glass rv">
       <div class="mc-outcome-main">
         <span class="eyebrow">Đầu ra của khóa</span>
-        <h3><span class="mc-grad">Business Plan thật</span> cho doanh nghiệp của bạn</h3>
+        <h3><span class="mc-grad">Business Plan thật</span><br>cho doanh nghiệp của&nbsp;bạn</h3>
       </div>
       <div class="mc-outcome-side">
         <b class="mc-outcome-n" data-count="12">12</b>
@@ -315,7 +319,7 @@ def values():
     <!-- 5 core competencies: title in the centre, items around it. The user's wave.lottie ripples out from the "5",
          with a glow behind the number (user, 2026-12-02; replaces the CSS rings) -->
     <div class="mc-core">
-      <h2 class="mc-core-t rv">Đào tạo <b class="mc-core-n"><span class="mc-glow" aria-hidden="true"></span>{lottie('wave', 'mc-wave')}<span class="mc-core-5" data-count="5">5</span></b> năng lực cốt lõi<br>cấp điều hành</h2>
+      <h2 class="mc-core-t rv">Đào tạo <b class="mc-core-n"><span class="mc-glow" aria-hidden="true"></span>{lottie('wave', 'mc-wave')}<span class="mc-core-5" data-count="5">5</span></b> <span class="mc-core-sub">năng lực cốt lõi cấp điều&nbsp;hành</span></h2>
       {core}
     </div>
   </div>
