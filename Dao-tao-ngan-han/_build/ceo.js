@@ -153,9 +153,9 @@
     var play = function () {
       if (reduce || on) return; on = true; var my = ++seq;
       mov.src = anim + '#' + my + '-' + Date.now();   // new URL = restart from frame 1 (frame 1 = the still drawing)
-      (mov.decode ? mov.decode() : Promise.resolve()).then(function () { if (on && my === seq) mov.classList.add('on'); }, function () {});
+      (mov.decode ? mov.decode() : Promise.resolve()).then(function () { if (on && my === seq) { mov.classList.add('on'); img.parentNode.classList.add('playing'); } }, function () {});
     };
-    var stop = function () { on = false; seq++; mov.classList.remove('on'); mov.removeAttribute('src'); };
+    var stop = function () { on = false; seq++; img.parentNode.classList.remove('playing'); mov.classList.remove('on'); mov.removeAttribute('src'); };
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (e.isIntersecting) pre();
