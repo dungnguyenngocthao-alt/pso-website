@@ -337,7 +337,7 @@ main .mc-outcome:hover{box-shadow:0 40px 100px -40px rgba(109,105,255,.95)}   /*
 .mc-val.settled:hover{transform:translateY(-6px);box-shadow:0 28px 60px -32px rgba(109,105,255,.9)}
 .mc-val::after,.mc-tcard::after,.mc-fee-card::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px}   /* hover keeps the lifted card */
 .mc-val-ic{position:relative;display:grid;place-items:center;width:80px;height:80px;margin-top:-74px}
-.mc-val-ic::before{content:"";position:absolute;inset:-90px;border-radius:50%;background:radial-gradient(closest-side,rgba(109,105,255,.33),rgba(109,105,255,.27) 30%,rgba(109,105,255,.17) 50%,rgba(109,105,255,.07) 72%,rgba(109,105,255,0));transition:transform .7s var(--e-out-strong)}   /* = the original 80px violet square under blur(50px): ~.33 peak, Gaussian falloff - drawn as a gradient (no filter) */
+.mc-val-ic::before{content:"";position:absolute;inset:-90px;border-radius:50%;background:radial-gradient(closest-side,rgba(109,105,255,.18),rgba(109,105,255,.14) 30%,rgba(109,105,255,.08) 50%,rgba(109,105,255,.03) 72%,rgba(109,105,255,0));transition:transform .7s var(--e-out-strong)}   /* = the original 80px violet square under blur(50px): ~.33 peak, Gaussian falloff - drawn as a gradient (no filter) */
 .mc-val-ic img{position:relative;width:auto;height:40px;filter:brightness(0) invert(1);transition:transform .5s var(--e-out-quint)}
 .mc-val:hover .mc-val-ic img{transform:translateY(-4px) scale(1.06)}
 .mc-val:hover .mc-val-ic::before{transform:scale(1.25)}   /* original hover: the glow grows (user, 2026-12-23: like the old page) */
