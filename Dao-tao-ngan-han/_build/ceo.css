@@ -39,6 +39,7 @@ main .btn-primary:active{transition-duration:.1s;box-shadow:0 2px 10px -4px rgba
 .mc-h2{font-size:28px;line-height:34px;letter-spacing:-.025em;font-weight:600;color:#fff}
 @media (min-width:768px){ .mc-h2{font-size:46px;line-height:54px;letter-spacing:-.035em} }   /* h2 */
 .mc-h2.center{text-align:center}
+.mc-h2,.mc-outcome h3,.mc-cert h3{text-wrap:balance}   /* even lines, no orphan word (user, 2026-12-23) */
 .mc-gap{margin-top:80px}
 @media (min-width:768px){ .mc-gap{margin-top:120px} }
 main .glass{position:relative;isolation:isolate;background:var(--mc-glass);border:0;border-radius:24px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);

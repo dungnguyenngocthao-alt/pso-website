@@ -92,6 +92,8 @@ ARROW = '<span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill
 CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>'
 def head(h2, cls='', hid=None):
     i = f' id="{hid}"' if hid else ''
+    # keep the last two words of each line together: no lone word on a third line on narrow phones / wider-metric browsers (user, 2026-12-23)
+    h2 = '<br>'.join(re.sub(r' (\S+)$', r'&nbsp;\1', x) if '<' not in x else x for x in h2.split('<br>'))
     return f'<h2 class="mc-h2 {cls} rv"{i}>{h2}</h2>'
 
 # ---------- content (verbatim from pso.edu.vn/ceo-masterclass, 2026-12-02) ----------
@@ -302,7 +304,7 @@ def values():
     return f'''<section class="mc-sec mc-vals" aria-labelledby="gt-t">
   <div class="wrap">
     <div class="mc-vals-head">
-      <h2 class="mc-h2 center rv" id="gt-t">Bạn sẽ giải bài toán<br>của chính doanh nghiệp mình</h2>
+      <h2 class="mc-h2 center rv" id="gt-t">Bạn sẽ giải bài&nbsp;toán<br>của chính doanh nghiệp&nbsp;mình</h2>
       <p class="mc-lead center rv" style="--i:1">Bốn cách làm giúp mỗi buổi học, bạn sẽ ra được quyết định cho công ty, không chỉ là thêm kiến thức.</p>
     </div>
     <div class="mc-val-grid">{vs}</div>
