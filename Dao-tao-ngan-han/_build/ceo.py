@@ -119,7 +119,8 @@ QUESTIONS = ['Khi thị trường cũ chạm trần, công ty nên tăng trưở
              'Áp dụng AI vào use case nào trước để tạo lợi thế cạnh tranh, không chỉ chạy theo xu hướng?',
              'Làm sao để bộ máy đủ linh hoạt khi thị trường đổi chiều?',
              'Luật thay đổi liên tục: đâu là những rủi ro pháp lý người đứng đầu phải nắm?',
-             'Làm sao giữ được người giỏi và đội ngũ vững khi công ty phải đổi hướng?']
+             'Làm sao giữ được người giỏi và đội ngũ vững khi công ty phải đổi hướng?',
+             '[Câu hỏi của chuyên đề - đang cập nhật]']   # module 7: PLACEHOLDER
 # fee inclusions: (bold lead, rest)
 INCLUDES = [('39 giờ huấn luyện trực tiếp', ' tại PSO Hub với 12 Executive Coach'),
             ('18 giờ học online', ' theo nhịp riêng: video bài giảng và bài tập thực hành'),
@@ -159,8 +160,13 @@ MODULES = [
   ['Khung pháp lý trọng yếu trong quản trị doanh nghiệp hiện đại'],
   ['Dr. Lê Minh Phiếu']),
  ('Nâng tầm lãnh đạo & văn hoá tổ chức', 'cd6.webp', 'Nâng tầm lãnh đạo & văn hoá tổ chức',
-  ['+Đổi mới sản phẩm & Tăng trưởng khởi nghiệp', 'Năng lực lãnh đạo dành cho CEO (leadership mastery)', 'Văn hoá tổ chức & đội ngũ hiệu suất cao', 'Chiến lược nhân tài & năng lực tổ chức'],
+  ['Năng lực lãnh đạo dành cho CEO (leadership mastery)', 'Văn hoá tổ chức & đội ngũ hiệu suất cao', 'Chiến lược nhân tài & năng lực tổ chức'],
   ['Ms. Trần Thị Lan Anh', 'Dr. Phạm Minh Vũ', 'Mr. Sumeet Wadhwa']),
+ # its own module (marketing feedback, 2026-12-23). Only the title is known: PLACEHOLDER photo / values / guides
+ # until marketing sends the real content.
+ ('+Đổi mới sản phẩm & Tăng trưởng khởi nghiệp', None, 'Đổi mới sản phẩm & Tăng trưởng khởi nghiệp',
+  ['[Giá trị nhận được 1]', '[Giá trị nhận được 2]', '[Giá trị nhận được 3]'],
+  ['[Người hướng dẫn 1]', '[Người hướng dẫn 2]']),
 ]
 VALUES = [('val-1.png', 'Strategy Session 1:1', 'Phiên tư vấn chiến lược 1:1, giải quyết chuyên sâu vấn đề quản trị cùng Executive Coach', False),
           ('val-2.svg', 'The Catalyst Diagnostic', 'Bóc tách “điểm nghẽn” và tìm ra lời giải chiến lược cho chính doanh nghiệp mình ngay trong phiên học.', False),
@@ -245,19 +251,26 @@ def speakers():
 
 def curriculum():
     tabs, panels = '', ''
+    K = 'Chuyên đề'   # every module is labelled "Chuyên đề", no number (marketing feedback, 2026-12-23)
+    def title(t):   # a title starting with "+" is a new module: same NEW tag as elsewhere on the page
+        return (esc(t[1:]) + ' ' + NEWTAG) if t.startswith('+') else esc(t)
     for i, (t, img, pt, vals, guides) in enumerate(MODULES):
         on = i == 0
         tabs += (f'<button class="mc-tab" type="button" role="tab" id="cd-tab-{i+1}" aria-controls="cd-{i+1}" aria-selected="{str(on).lower()}" tabindex="{0 if on else -1}">'
-                 f'<span class="mc-tab-n">Chuyên đề {i+1}</span><span class="mc-tab-t">{esc(t)}</span></button>')
+                 f'<span class="mc-tab-n">{K}</span><span class="mc-tab-t">{title(t)}</span></button>')
         vl = ''.join(f'<li class="is-new"><b>{esc(v[1:])}</b><span class="tag mc-new">New</span></li>' if v.startswith('+') else f'<li>{esc(v)}</li>' for v in vals)
         gl = ''.join(f'<li>{esc(g)}</li>' for g in guides)
+        q = QUESTIONS[i]
         panels += (f'<div class="mc-panel{" on" if on else ""}" role="tabpanel" id="cd-{i+1}" aria-labelledby="cd-tab-{i+1}"{"" if on else " hidden"}>'
-                   f'<div class="mc-panel-img"><img src="{A}{img}" alt="Chuyên đề {i+1}: {esc(pt)}" loading="lazy"></div>'
-                   f'<h3>{esc(pt)}</h3><p class="mc-panel-q">“{esc(QUESTIONS[i])}”</p><p class="mc-panel-k">Giá trị nhận được:</p><ul class="mc-dots">{vl}</ul>'
-                   f'<p class="mc-panel-k">Người hướng dẫn:</p><ul class="mc-dots">{gl}</ul></div>')
+                   + (f'<div class="mc-panel-img"><img src="{A}{img}" alt="{K}: {esc(pt)}" loading="lazy"></div>' if img else '<div class="mc-panel-img mc-panel-img--ph" aria-hidden="true"><span>Ảnh chuyên đề</span></div>')
+                   + f'<h3>{esc(pt)}</h3>'
+                   + (f'<p class="mc-panel-q">“{esc(q)}”</p>' if q else '')
+                   + (f'<p class="mc-panel-k">Giá trị nhận được:</p><ul class="mc-dots">{vl}</ul>' if vals else '')
+                   + (f'<p class="mc-panel-k">Người hướng dẫn:</p><ul class="mc-dots">{gl}</ul>' if guides else '')
+                   + '</div>')
     acc = ''.join(f'<div class="mc-acc-item glass{" open" if i == 0 else ""}" data-panel="cd-{i+1}">'
                   f'<button class="mc-acc-btn" type="button" aria-expanded="{str(i == 0).lower()}" aria-controls="acc-{i+1}">'
-                  f'<span class="mc-acc-k">Chuyên đề {i+1}</span><b>{esc(t)}</b><svg class="mc-acc-chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+                  f'<span class="mc-acc-k">{K}</span><b>{title(t)}</b><svg class="mc-acc-chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
                   f'<div class="mc-acc-body" id="acc-{i+1}"><div></div></div></div>' for i, (t, *_r) in enumerate(MODULES))
     return f'''<section class="mc-sec mc-cur" id="cau-truc-khoa-hoc" aria-labelledby="ct-t">
   <div class="wrap mc-cur-row">
