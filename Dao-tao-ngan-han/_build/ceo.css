@@ -141,10 +141,10 @@ main{position:relative;z-index:0;overflow-x:clip}
 @media (min-width:768px){ .mc-stat{gap:16px;padding:40px 24px} }
 /* no card: a soft violet light sits behind each figure (as the old "Bạn muốn chuẩn bị sẵn sàng" items) */
 .mc-stat::before{content:"";position:absolute;left:50%;top:50%;z-index:-1;width:320px;height:260px;margin:-130px 0 0 -160px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(109,105,255,.2),rgba(109,105,255,0));filter:blur(10px);opacity:0;transform:scale(.6);transition:opacity 1.2s var(--e-out) .2s,transform 1.6s var(--e-out-strong) .2s}
+  background:radial-gradient(closest-side,rgba(109,105,255,.1),rgba(109,105,255,0));filter:blur(10px);opacity:0;transform:scale(.6);transition:opacity 1.2s var(--e-out) .2s,transform 1.6s var(--e-out-strong) .2s}
 .mc-stat.in::before{opacity:1;transform:none}
 .mc-stat-n{display:block;font-size:56px;line-height:60px;letter-spacing:-.04em;font-weight:600;color:var(--mc-lavender);font-variant-numeric:tabular-nums;white-space:nowrap;
-  text-shadow:0 0 20px rgba(109,105,255,.25)}   /* softer glow (user, 2026-12-23) · h1 · Lavender (sub-brand accent text on Midnight) + soft Violet glow */
+  text-shadow:0 0 16px rgba(109,105,255,.12)}   /* faint glow (user, 2026-12-23: less again) · h1 · Lavender (sub-brand accent text on Midnight) + soft Violet glow */
 @media (max-width:767px){ .mc-stat-n{font-size:46px;line-height:54px;letter-spacing:-.035em} .mc-stat{padding:16px} }   /* phones: h2 size - three stacked figures read lighter (user, 2026-12-22) */
 @media (min-width:1024px){ .mc-stat-n{font-size:72px;line-height:76px;letter-spacing:-.045em} }   /* h0-s */
 .mc-stat p{max-width:320px;font-size:16px;line-height:24px;color:var(--light-88)}   /* b2 */
