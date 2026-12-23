@@ -164,7 +164,7 @@ MODULES = [
   ['Ms. Trần Thị Lan Anh', 'Dr. Phạm Minh Vũ', 'Mr. Sumeet Wadhwa']),
  # its own module (marketing feedback, 2026-12-23). Only the title is known: PLACEHOLDER photo / values / guides
  # until marketing sends the real content.
- ('+Đổi mới sản phẩm & Tăng trưởng khởi nghiệp', None, 'Đổi mới sản phẩm & Tăng trưởng khởi nghiệp',
+ ('Đổi mới sản phẩm & Tăng trưởng khởi nghiệp', None, 'Đổi mới sản phẩm & Tăng trưởng khởi nghiệp',
   ['[Giá trị nhận được 1]', '[Giá trị nhận được 2]', '[Giá trị nhận được 3]'],
   ['[Người hướng dẫn 1]', '[Người hướng dẫn 2]']),
 ]
@@ -252,8 +252,8 @@ def speakers():
 def curriculum():
     tabs, panels = '', ''
     K = 'Chuyên đề'   # every module is labelled "Chuyên đề", no number (marketing feedback, 2026-12-23)
-    def title(t):   # a title starting with "+" is a new module: same NEW tag as elsewhere on the page
-        return (esc(t[1:]) + ' ' + NEWTAG) if t.startswith('+') else esc(t)
+    def title(t):   # no NEW tag on module titles (user, 2026-12-23); a leading "+" is just dropped
+        return esc(t.lstrip('+'))
     for i, (t, img, pt, vals, guides) in enumerate(MODULES):
         on = i == 0
         tabs += (f'<button class="mc-tab" type="button" role="tab" id="cd-tab-{i+1}" aria-controls="cd-{i+1}" aria-selected="{str(on).lower()}" tabindex="{0 if on else -1}">'
