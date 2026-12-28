@@ -167,7 +167,7 @@ MODULES = [
   ['Hiểu đúng vấn đề của khách hàng trước khi bỏ tiền làm sản phẩm, nhờ Design Thinking',
    'Thử ý tưởng với nguồn lực tối thiểu bằng MVP, có phản hồi thật từ thị trường rồi mới đầu tư lớn',
    'Biết khi nào nên đi tiếp, khi nào nên đổi hướng (Pivot) dựa trên dữ liệu mà vẫn giữ được tầm nhìn'],
-  ['Dr. Phạm Minh Vũ']),   # values from marketing 2026-12-28; instructor per the cd7 thumbnail (user, 2026-12-28)
+  ['Đang cập nhật']),   # values from marketing 2026-12-28; instructor not announced yet (user, 2026-12-28)
 ]
 VALUES = [('val-1.png', 'Strategy Session 1:1', 'Phiên tư vấn chiến lược 1:1, giải quyết chuyên sâu vấn đề quản trị cùng Executive Coach', False),
           ('val-2.svg', 'The Catalyst Diagnostic', 'Bóc tách “điểm nghẽn” và tìm ra lời giải chiến lược cho chính doanh nghiệp mình ngay trong phiên học.', False),
