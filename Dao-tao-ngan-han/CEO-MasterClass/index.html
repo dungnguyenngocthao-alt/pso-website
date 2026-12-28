@@ -865,7 +865,6 @@ body.mc-lock{overflow:hidden}
   transition:transform .5s var(--e-out-strong),box-shadow .5s var(--e-out)}
 @media (min-width:768px){ .mc-fee-card{padding:24px 24px 24px 0} }
 .mc-fee-card{position:relative}
-.mc-fee-grp .mc-fee-card{width:fit-content;min-width:min(100%,280px)}   /* cards hug their content (user, 2026-12-28) */
 .mc-fee-card.settled:hover{transform:translateY(-4px)}   /* only after the reveal, so it never inherits the slow reveal transition */
 .mc-fee-card.fee{background:linear-gradient(180deg,rgba(255,255,255,.05) -13%,rgba(231,231,246,.5) 77%,rgba(255,255,255,.5) 100%);--bar:#fff;--num:#fff}
 .mc-fee-card.sch{background:linear-gradient(180deg,rgba(172,170,255,.05) -13%,rgba(119,115,255,.5) 77%,rgba(156,153,255,.5) 100%);--bar:var(--mc-violet);--num:var(--mc-violet)}
@@ -886,7 +885,8 @@ body.mc-lock{overflow:hidden}
 .mc-fee-txt ul{display:grid;gap:8px;margin-top:12px}
 .mc-fee-txt li{font-size:16px;line-height:24px;color:var(--light-88)}   /* b2 */
 .mc-inc{margin-top:24px}
-.mc-fee-grp + .mc-fee-grp{margin-top:32px;padding-top:32px;border-top:1px solid var(--light-16)}   /* fee group, then scholarship group (user, 2026-12-28) */
+.mc-form-col{grid-column:1/-1;justify-self:center;width:100%;max-width:640px}   /* form below the fee + scholarship columns, centred (user, 2026-12-28) */
+@media (max-width:1023px){ .mc-fee--sch{padding-top:32px;border-top:1px solid var(--light-16)} }   /* stacked: divider between fee and scholarship */
 .mc-inc ul{display:grid;gap:12px;margin-top:16px}
 .mc-inc li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;font-size:16px;line-height:24px;color:var(--light-88)}   /* b2 */
 .mc-inc li svg{width:20px;height:20px;margin-top:2px;color:var(--mc-lavender)}
@@ -1227,7 +1227,7 @@ select.mc-input:invalid{color:var(--ink-48)}
   <div class="wrap mc-reg-row">
     <div class="mc-fee">
       <h2 class="sr-only" id="hp-t">Học phí và học bổng</h2>
-      <!-- fee, then what's included; scholarship, then its conditions (user, 2026-12-28) -->
+      <!-- fee + what's included | scholarship + conditions side by side; the form sits below, centred (user, 2026-12-28) -->
       <div class="mc-fee-grp">
         <div class="mc-fee-card fee rv"><span class="mc-fee-k">Học phí khóa học</span><p><b data-count="54">54</b><span>Triệu đồng</span></p></div>
         <div class="mc-inc rv" style="--i:1">
@@ -1235,6 +1235,8 @@ select.mc-input:invalid{color:var(--ink-48)}
           <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>39 giờ huấn luyện trực tiếp</b> tại PSO Hub với 12 Executive Coach</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>18 giờ học online</b> theo nhịp riêng: video bài giảng và bài tập thực hành</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>The Catalyst Diagnostic</b>: bóc tách điểm nghẽn doanh nghiệp bạn ngay trong lớp</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Strategy Session 1:1</b> với Executive Coach</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>CEO Peer Advisory Board</b> phản biện đa chiều hoàn thiện Business Plan của bạn</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>The Catalyst Circle</b>: cộng đồng lãnh đạo, có CEO kỳ cựu đồng hành</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Chứng nhận đồng cấp</b> bởi Viện PSO, Viện ISB, Western Sydney Việt Nam</span></li></ul>
         </div>
       </div>
+    </div>
+    <div class="mc-fee mc-fee--sch">
       <div class="mc-fee-grp">
         <div class="mc-fee-card sch rv"><span class="mc-fee-k">Học bổng lên tới</span><p><b data-count="15">15</b><span>%</span></p></div>
         <div class="mc-fee-txt rv" style="--i:1">

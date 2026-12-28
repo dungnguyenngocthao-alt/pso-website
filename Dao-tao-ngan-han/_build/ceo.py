@@ -426,7 +426,7 @@ def register():
   <div class="wrap mc-reg-row">
     <div class="mc-fee">
       <h2 class="sr-only" id="hp-t">Học phí và học bổng</h2>
-      <!-- fee, then what's included; scholarship, then its conditions (user, 2026-12-28) -->
+      <!-- fee + what's included | scholarship + conditions side by side; the form sits below, centred (user, 2026-12-28) -->
       <div class="mc-fee-grp">
         <div class="mc-fee-card fee rv"><span class="mc-fee-k">Học phí khóa học</span><p><b data-count="54">54</b><span>Triệu đồng</span></p></div>
         <div class="mc-inc rv" style="--i:1">
@@ -434,6 +434,8 @@ def register():
           <ul>{inc}</ul>
         </div>
       </div>
+    </div>
+    <div class="mc-fee mc-fee--sch">
       <div class="mc-fee-grp">
         <div class="mc-fee-card sch rv"><span class="mc-fee-k">Học bổng lên tới</span><p><b data-count="15">15</b><span>%</span></p></div>
         <div class="mc-fee-txt rv" style="--i:1">

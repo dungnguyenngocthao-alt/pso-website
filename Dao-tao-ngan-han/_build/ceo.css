@@ -481,7 +481,6 @@ body.mc-lock{overflow:hidden}
   transition:transform .5s var(--e-out-strong),box-shadow .5s var(--e-out)}
 @media (min-width:768px){ .mc-fee-card{padding:24px 24px 24px 0} }
 .mc-fee-card{position:relative}
-.mc-fee-grp .mc-fee-card{width:fit-content;min-width:min(100%,280px)}   /* cards hug their content (user, 2026-12-28) */
 .mc-fee-card.settled:hover{transform:translateY(-4px)}   /* only after the reveal, so it never inherits the slow reveal transition */
 .mc-fee-card.fee{background:linear-gradient(180deg,rgba(255,255,255,.05) -13%,rgba(231,231,246,.5) 77%,rgba(255,255,255,.5) 100%);--bar:#fff;--num:#fff}
 .mc-fee-card.sch{background:linear-gradient(180deg,rgba(172,170,255,.05) -13%,rgba(119,115,255,.5) 77%,rgba(156,153,255,.5) 100%);--bar:var(--mc-violet);--num:var(--mc-violet)}
@@ -502,7 +501,8 @@ body.mc-lock{overflow:hidden}
 .mc-fee-txt ul{display:grid;gap:8px;margin-top:12px}
 .mc-fee-txt li{font-size:16px;line-height:24px;color:var(--light-88)}   /* b2 */
 .mc-inc{margin-top:24px}
-.mc-fee-grp + .mc-fee-grp{margin-top:32px;padding-top:32px;border-top:1px solid var(--light-16)}   /* fee group, then scholarship group (user, 2026-12-28) */
+.mc-form-col{grid-column:1/-1;justify-self:center;width:100%;max-width:640px}   /* form below the fee + scholarship columns, centred (user, 2026-12-28) */
+@media (max-width:1023px){ .mc-fee--sch{padding-top:32px;border-top:1px solid var(--light-16)} }   /* stacked: divider between fee and scholarship */
 .mc-inc ul{display:grid;gap:12px;margin-top:16px}
 .mc-inc li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;font-size:16px;line-height:24px;color:var(--light-88)}   /* b2 */
 .mc-inc li svg{width:20px;height:20px;margin-top:2px;color:var(--mc-lavender)}
