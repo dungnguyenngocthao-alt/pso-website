@@ -162,11 +162,12 @@ MODULES = [
  ('Nâng tầm lãnh đạo & văn hoá tổ chức', 'cd6.webp', 'Nâng tầm lãnh đạo & văn hoá tổ chức',
   ['Năng lực lãnh đạo dành cho CEO (leadership mastery)', 'Văn hoá tổ chức & đội ngũ hiệu suất cao', 'Chiến lược nhân tài & năng lực tổ chức'],
   ['Ms. Trần Thị Lan Anh', 'Dr. Phạm Minh Vũ', 'Mr. Sumeet Wadhwa']),
- # its own module (marketing feedback, 2026-12-23). Only the title is known: PLACEHOLDER photo / values / guides
- # until marketing sends the real content.
- ('Đổi mới sản phẩm & Tăng trưởng khởi nghiệp', None, 'Đổi mới sản phẩm & Tăng trưởng khởi nghiệp',
-  ['[Giá trị nhận được 1]', '[Giá trị nhận được 2]', '[Giá trị nhận được 3]'],
-  ['[Người hướng dẫn 1]', '[Người hướng dẫn 2]']),
+ # its own module (marketing feedback, 2026-12-23). Thumbnail cd7 supplied 2026-12-28; question still PLACEHOLDER.
+ ('Đổi mới sản phẩm & Tăng trưởng khởi nghiệp', 'cd7.webp', 'Đổi mới sản phẩm & Tăng trưởng khởi nghiệp',
+  ['Hiểu đúng vấn đề của khách hàng trước khi bỏ tiền làm sản phẩm, nhờ Design Thinking',
+   'Thử ý tưởng với nguồn lực tối thiểu bằng MVP, có phản hồi thật từ thị trường rồi mới đầu tư lớn',
+   'Biết khi nào nên đi tiếp, khi nào nên đổi hướng (Pivot) dựa trên dữ liệu mà vẫn giữ được tầm nhìn'],
+  ['Dr. Phạm Minh Vũ']),   # values from marketing 2026-12-28; instructor per the cd7 thumbnail (user, 2026-12-28)
 ]
 VALUES = [('val-1.png', 'Strategy Session 1:1', 'Phiên tư vấn chiến lược 1:1, giải quyết chuyên sâu vấn đề quản trị cùng Executive Coach', False),
           ('val-2.svg', 'The Catalyst Diagnostic', 'Bóc tách “điểm nghẽn” và tìm ra lời giải chiến lược cho chính doanh nghiệp mình ngay trong phiên học.', False),
