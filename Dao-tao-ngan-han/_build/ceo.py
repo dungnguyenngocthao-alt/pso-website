@@ -169,6 +169,37 @@ MODULES = [
    'Biết khi nào nên đi tiếp, khi nào nên đổi hướng (Pivot) dựa trên dữ liệu mà vẫn giữ được tầm nhìn'],
   ['Đang cập nhật']),   # values from marketing 2026-12-28; instructor not announced yet (user, 2026-12-28)
 ]
+# module thumbnails: one slide per instructor (user, 2026-12-28). (image, YouTube id, instructor); image None = placeholder.
+# Each existing thumbnail shows one instructor; its intro video is the one the old page (pso.edu.vn/ceo-masterclass)
+# paired with that thumbnail. Instructors without a photo get a placeholder slide until marketing sends one.
+SLIDES = [
+ [('cd1.webp', 'Hzkcw5BYZUQ', 'Ms. Nguyễn Đặng Quỳnh Anh'), (None, None, 'Dr. Lê Huỳnh Phương Thục')],
+ [('cd2.webp', 'tX8woEbhrbo', 'Mr. Đặng Quốc Tuấn (Tony)'), (None, None, 'Mr. Nguyễn Thành Trung')],
+ [('cd3.webp', 'AYSvNJbisLo', 'Dr. Duy Đặng'), (None, None, 'Mr. Nguyễn Trọng Tấn')],
+ [('cd4.webp', 'ajcESp5yiR4', 'Mr. Kim Lê Huy'), (None, None, 'Ms. Trần Mai Phương')],
+ [('cd5.webp', None, 'Dr. Lê Minh Phiếu')],
+ [('cd6.webp', 'v6SVfzthTkI', 'Ms. Trần Thị Lan Anh'), (None, None, 'Dr. Phạm Minh Vũ'), (None, None, 'Mr. Sumeet Wadhwa')],
+ [('cd7.webp', 'uqlucjoKiHs', None)],
+]
+PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>'
+def media(i, pt):
+    """Thumbnail slider of module i: image + 'Xem giới thiệu' (video plays in place), placeholder slides, arrows + counter."""
+    sl = SLIDES[i]
+    items = ''
+    for img, vid, who in sl:
+        if img:
+            alt = f'Chuyên đề: {esc(pt)}' + (f' - {esc(who)}' if who else '')
+            btn = (f'<button class="mc-vplay" type="button" data-yt="{vid}" aria-label="Xem video giới thiệu{(" - " + esc(who)) if who else ""}">{PLAY}<span>Xem giới thiệu</span></button>' if vid else '')
+            items += f'<div class="mc-slide"><img src="{A}{img}" alt="{alt}" loading="lazy">{btn}</div>'
+        else:
+            items += f'<div class="mc-slide mc-slide--ph"><span>Ảnh giảng viên</span><b>{esc(who)}</b></div>'
+    nav = ('' if len(sl) < 2 else
+           '<div class="mc-dotsnav mc-media-dots" role="group" aria-label="Chọn giảng viên">'
+           + ''.join(f'<button type="button" data-go="{k}" class="{"on" if k == 0 else ""}" aria-label="{esc(w or "Ảnh " + str(k + 1))}"'
+                     + (' aria-current="true"' if k == 0 else '') + '></button>' for k, (_i, _v, w) in enumerate(sl))
+           + '</div>')
+    return f'<div class="mc-media" data-n="{len(sl)}"><div class="mc-panel-img"><div class="mc-media-track">{items}</div></div>{nav}</div>'
+
 VALUES = [('val-1.png', 'Strategy Session 1:1', 'Phiên tư vấn chiến lược 1:1, giải quyết chuyên sâu vấn đề quản trị cùng Executive Coach', False),
           ('val-2.svg', 'The Catalyst Diagnostic', 'Bóc tách “điểm nghẽn” và tìm ra lời giải chiến lược cho chính doanh nghiệp mình ngay trong phiên học.', False),
           ('val-3.svg', 'The Catalyst Circle', 'Kết nối cộng đồng các nhà lãnh đạo với sự đồng hành cùng CEO kỳ cựu', False),
@@ -263,7 +294,7 @@ def curriculum():
         gl = ''.join(f'<li>{esc(g)}</li>' for g in guides)
         q = QUESTIONS[i]
         panels += (f'<div class="mc-panel{" on" if on else ""}" role="tabpanel" id="cd-{i+1}" aria-labelledby="cd-tab-{i+1}"{"" if on else " hidden"}>'
-                   + (f'<div class="mc-panel-img"><img src="{A}{img}" alt="{K}: {esc(pt)}" loading="lazy"></div>' if img else '<div class="mc-panel-img mc-panel-img--ph" aria-hidden="true"><span>Ảnh chuyên đề</span></div>')
+                   + media(i, pt)
                    + f'<h3>{esc(pt)}</h3>'
                    + (f'<p class="mc-panel-q">“{esc(q)}”</p>' if q else '')
                    + (f'<p class="mc-panel-k">Giá trị nhận được:</p><ul class="mc-dots">{vl}</ul>' if vals else '')
@@ -395,18 +426,21 @@ def register():
   <div class="wrap mc-reg-row">
     <div class="mc-fee">
       <h2 class="sr-only" id="hp-t">Học phí và học bổng</h2>
-      <div class="mc-fee-cards">
+      <!-- fee, then what's included; scholarship, then its conditions (user, 2026-12-28) -->
+      <div class="mc-fee-grp">
         <div class="mc-fee-card fee rv"><span class="mc-fee-k">Học phí khóa học</span><p><b data-count="54">54</b><span>Triệu đồng</span></p></div>
-        <div class="mc-fee-card sch rv" style="--i:1"><span class="mc-fee-k">Học bổng lên tới</span><p><b data-count="15">15</b><span>%</span></p></div>
+        <div class="mc-inc rv" style="--i:1">
+          <p class="mc-fee-h">Bạn sẽ nhận được:</p>
+          <ul>{inc}</ul>
+        </div>
       </div>
-      <div class="mc-fee-txt rv" style="--i:2">
-        <p class="mc-fee-h">Điều kiện học bổng:</p>
-        <ul>{sl}</ul>
-        <p class="mc-fee-note">Lưu ý: Ưu đãi nhóm được áp dụng đồng thời với các ưu đãi khác và tối đa 15%</p>
-      </div>
-      <div class="mc-inc rv" style="--i:3">
-        <p class="mc-fee-h">Bạn sẽ nhận được:</p>
-        <ul>{inc}</ul>
+      <div class="mc-fee-grp">
+        <div class="mc-fee-card sch rv"><span class="mc-fee-k">Học bổng lên tới</span><p><b data-count="15">15</b><span>%</span></p></div>
+        <div class="mc-fee-txt rv" style="--i:1">
+          <p class="mc-fee-h">Điều kiện học bổng:</p>
+          <ul>{sl}</ul>
+          <p class="mc-fee-note">Lưu ý: Ưu đãi nhóm được áp dụng đồng thời với các ưu đãi khác và tối đa 15%</p>
+        </div>
       </div>
     </div>
     <div class="mc-form-col" id="dang-ky">

@@ -185,6 +185,8 @@
       b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
       p.hidden = !on; p.classList.toggle('on', on);
     });
+    stopVideos();
+    $$('.mc-media').forEach(function (m) { if (+m.getAttribute('data-n') > 1) goSlide(m, 0); });   // a module always opens on its first slide (user, 2026-12-28)
     if (focus) t.focus();
     placeInd();
   }
@@ -206,6 +208,44 @@
   placeInd();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { placeInd(); });
 
+  /* ---------- Module thumbnails: one slide per instructor, intro video plays in place (user, 2026-12-28) ---------- */
+  function stopVideos() {
+    $$('.mc-slide iframe').forEach(function (f) {
+      var b = f.parentNode.querySelector('.mc-vplay'); if (b) b.hidden = false;
+      f.parentNode.removeChild(f);
+    });
+  }
+  function goSlide(m, j) {
+    var n = +m.getAttribute('data-n'), i = ((j % n) + n) % n;
+    m.setAttribute('data-i', i);
+    m.querySelector('.mc-media-track').style.transform = 'translateX(' + (-100 * i) + '%)';
+    $$('.mc-media-dots button', m).forEach(function (d, k) { d.classList.toggle('on', k === i); if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    stopVideos();
+  }
+  $$('.mc-media').forEach(function (m) {
+    if (+m.getAttribute('data-n') < 2) return;
+    var box = m.querySelector('.mc-panel-img'), x0 = null;
+    box.addEventListener('pointerdown', function (e) { if (!e.target.closest('.mc-vplay')) x0 = e.clientX; });
+    box.addEventListener('pointerup', function (e) {
+      if (x0 === null) return; var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) goSlide(m, (+m.getAttribute('data-i') || 0) + (dx < 0 ? 1 : -1));
+    });
+    box.addEventListener('pointercancel', function () { x0 = null; });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.mc-media-dots button');
+    if (b) { goSlide(b.closest('.mc-media'), +b.getAttribute('data-go')); return; }
+    var p = e.target.closest('.mc-vplay');
+    if (!p) return;
+    stopVideos();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + p.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1';
+    f.title = p.getAttribute('aria-label');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    f.addEventListener('load', function () { f.classList.add('on'); });
+    p.hidden = true; p.parentNode.appendChild(f);
+  });
+
   /* ---------- Curriculum on phones: panels move into the accordion (and back to the tab card from 768px) ---------- */
   var accItems = $$('.mc-acc-item'), curCard = $('.mc-cur-card'), mqPhone = matchMedia('(max-width: 767px)');
   function placePanels() {
@@ -224,6 +264,7 @@
       accItems.forEach(function (o) {   // one open at a time (user, 2026-12-22)
         var on = o === it && open; o.classList.toggle('open', on); o.querySelector('.mc-acc-btn').setAttribute('aria-expanded', on);
       });
+      if (!open) stopVideos();
       if (open) select(tabs[accItems.indexOf(it)]);   // the tab card shows the same module if the screen widens
       if (mqPhone.matches) placePanels();             // select() hid the other panels; keep them visible in the accordion
     });
@@ -231,7 +272,7 @@
   if (curCard && accItems.length) { placePanels(); mqPhone.addEventListener('change', placePanels); }
 
   /* ---------- Testimonial slider: snap track, arrows (wrap), dots, mouse drag ---------- */
-  var track = $('.mc-track'), cards = $$('.mc-tcard'), dots = $$('.mc-dotsnav button');
+  var track = $('.mc-track'), cards = $$('.mc-tcard'), dots = $$('.mc-dotsnav:not(.mc-media-dots) button');   // testimonial dots only, not the module thumbnail dots
   function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth; }
   function idx() { return Math.round(track.scrollLeft / step()); }
   function maxIdx() { return Math.max(0, Math.round((track.scrollWidth - track.clientWidth) / step())); }
