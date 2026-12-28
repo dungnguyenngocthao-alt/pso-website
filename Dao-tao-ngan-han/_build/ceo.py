@@ -120,7 +120,7 @@ QUESTIONS = ['Khi thị trường cũ chạm trần, công ty nên tăng trưở
              'Làm sao để bộ máy đủ linh hoạt khi thị trường đổi chiều?',
              'Luật thay đổi liên tục: đâu là những rủi ro pháp lý người đứng đầu phải nắm?',
              'Làm sao giữ được người giỏi và đội ngũ vững khi công ty phải đổi hướng?',
-             '[Câu hỏi của chuyên đề - đang cập nhật]']   # module 7: PLACEHOLDER
+             'Làm sao biết khách có thật sự cần sản phẩm mới, trước khi đầu tư và tung ra thị trường?']   # module 7 (marketing, 2026-12-28)
 # fee inclusions: (bold lead, rest)
 INCLUDES = [('39 giờ huấn luyện trực tiếp', ' tại PSO Hub với 12 Executive Coach'),
             ('18 giờ học online', ' theo nhịp riêng: video bài giảng và bài tập thực hành'),
@@ -162,7 +162,7 @@ MODULES = [
  ('Nâng tầm lãnh đạo & văn hoá tổ chức', 'cd6.webp', 'Nâng tầm lãnh đạo & văn hoá tổ chức',
   ['Năng lực lãnh đạo dành cho CEO (leadership mastery)', 'Văn hoá tổ chức & đội ngũ hiệu suất cao', 'Chiến lược nhân tài & năng lực tổ chức'],
   ['Ms. Trần Thị Lan Anh', 'Dr. Phạm Minh Vũ', 'Mr. Sumeet Wadhwa']),
- # its own module (marketing feedback, 2026-12-23). Thumbnail cd7 supplied 2026-12-28; question still PLACEHOLDER.
+ # its own module (marketing feedback, 2026-12-23). Thumbnail, values, instructor and question supplied 2026-12-28.
  ('Đổi mới sản phẩm & Tăng trưởng khởi nghiệp', 'cd7.webp', 'Đổi mới sản phẩm & Tăng trưởng khởi nghiệp',
   ['Hiểu đúng vấn đề của khách hàng trước khi bỏ tiền làm sản phẩm, nhờ Design Thinking',
    'Thử ý tưởng với nguồn lực tối thiểu bằng MVP, có phản hồi thật từ thị trường rồi mới đầu tư lớn',
